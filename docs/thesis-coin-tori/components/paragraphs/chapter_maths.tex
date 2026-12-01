@@ -181,3 +181,405 @@ shift, reflecting the correlation the separable coin introduces; and
 unlike the Hadamard case $\rho=1/2$, the split is asymmetric — the
 $\ket{RU}$ branch retains amplitude $2/3$, the two off-diagonal branches
 carry $-\sqrt{2}/3$, and the opposite-corner branch carries $1/3$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Chapter fragment: intuitive development of revivals on a torus
+% Style: matches Craig & Mc Gettrick, "Complete Classification of
+% Full State Revivals on Separable Quantum Walks on Tori".
+% Requires: amsmath, amssymb, amsthm, graphicx (for figures).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Two Hands on a Clock: Why Only Some Cycles Revive}
+\label{sec:twohands}
+
+Before we write down a single eigenvalue, it is worth asking a plain
+question. A quantum walk on a cycle is a clock. The walker is the hand;
+the coin is the gearing. A full-state revival is the clock returning to
+twelve o'clock with the hand in exactly the spin state it started in and
+no phase left over. The natural question is: \emph{which clocks can do
+this at all?}
+
+The answer, as we will see, is surprisingly short. Only seven cycle
+lengths admit an exact revival: $k\in\{2,3,4,5,6,8,10\}$. The purpose of
+this section is to explain \emph{why} with as little algebra as
+possible. The whole argument fits on the face of a clock with two hands.
+
+\subsection{The dispersion relation as a pair of hands}
+\label{subsec:dispersion}
+
+Fourier-decompose the walker's position around the $k$-cycle. The
+position basis $|x\rangle$, $x\in\mathbb{Z}_k$, is replaced by the
+harmonic basis $|j\rangle$, $j=0,1,\dots,k-1$, where $j$ is a spatial
+frequency around the ring---the overtone of a struck bell. Under one
+step of the walk, harmonic $j$ acquires an eigenphase $\theta_j$
+satisfying Dukes' dispersion relation~\cite{Dukes2014}
+\begin{equation}
+\sin\theta_j \;=\; \sqrt{\rho}\,\sin\!\Big(\frac{2\pi j}{k}\Big),
+\qquad j=0,1,\dots,k-1 .
+\label{eq:dispersion}
+\end{equation}
+Here $\rho\in[0,1]$ is the reflection parameter of the coin: $\rho=0$
+sends the hand one way deterministically, $\rho=\tfrac12$ is the fair
+Hadamard split, and $\rho=1$ sends it the other way. The phase
+parameter $\delta$ does not appear in \eqref{eq:dispersion}, and this is
+the first thing to notice: \emph{in one dimension, $\delta$ does not set
+the revival period.} It only relabels which $(\rho,\delta)$ pairs sit in
+the catalogue. We will see in Section~\ref{sec:twoclocks} that this
+changes completely in two dimensions.
+
+Equation~\eqref{eq:dispersion} is a relation between the gearing
+$\sqrt\rho$ and the speed $\theta_j$ of the $j$-th hand. Think of each
+harmonic as a hand on a clock face, rotating at angular speed
+$\theta_j$. A revival at step $N$ is the statement that \emph{every hand
+simultaneously points at twelve o'clock}:
+\begin{equation}
+\theta_j \;=\; \frac{2\pi m_j}{N}\quad\text{for some }m_j\in\mathbb{Z},
+\quad\forall j
+\qquad\Longleftrightarrow\qquad
+U_k^N = I .
+\label{eq:revivalcondition}
+\end{equation}
+Equivalently, every eigenvalue $\lambda_j=e^{i\theta_j}$ of the
+one-step operator $U_k$ must be a root of unity sharing the common power
+$N$---a de Moivre number $e^{2\pi i m_j/N}$. The period is then
+$N=\operatorname{LCM}\{n_j\}$ over the reduced denominators
+$m_j/n_j$.
+
+\subsection{The two slowest hands decide everything}
+\label{subsec:twohandsratio}
+
+Now the key move. Consider the two slowest hands, $j=1$ and $j=2$.
+Divide their dispersion relations:
+\begin{equation}
+\frac{\sin\theta_2}{\sin\theta_1}
+\;=\;
+\frac{\sqrt\rho\,\sin(4\pi/k)}{\sqrt\rho\,\sin(2\pi/k)}
+\;=\;
+\frac{\sin(4\pi/k)}{\sin(2\pi/k)}
+\;=\;
+2\cos\!\Big(\frac{2\pi}{k}\Big).
+\label{eq:twohands}
+\end{equation}
+The gearing $\sqrt\rho$ cancels exactly. What remains is a purely
+geometric constant, fixed by the cycle length $k$ alone. This is the
+central observation of the chapter, and it is worth pausing on.
+
+For a revival to occur, both $\theta_1$ and $\theta_2$ must be rational
+multiples of $2\pi$ with a common denominator $N$---that is,
+$\theta_1,\theta_2\in\pi\mathbb{Q}$. Their ratio is therefore a ratio
+of sines of rational angles. But the left-hand side of
+\eqref{eq:twohands} is fixed by geometry. So the question
+\emph{``does this clock revive?''} becomes the much sharper question
+\emph{``is $2\cos(2\pi/k)$ a ratio of sines of rational angles?''}
+
+For most $k$ it is not, and no amount of tuning $\rho$ will help,
+because $\rho$ has already cancelled out of the constraint. The single
+knob $\rho$ is being asked to synchronise $k-1$ hands whose relative
+speeds are rigidly fixed by geometry. Generically, one knob cannot do
+that.
+
+\begin{remark}[The two-hand picture in words]
+Imagine a clock face with two hands, one turning at speed $\theta_1$
+and the other at speed $\theta_2=2\cos(2\pi/k)\,\theta_1$. The gear
+ratio $2\cos(2\pi/k)$ is welded in by the number of hour-marks $k$.
+A revival is both hands reaching twelve at once. For most $k$ the welded
+ratio is irrational relative to $\pi$, so the hands never line up on the
+twelve-mark simultaneously, no matter how fast you run the clock.
+\end{remark}
+
+\subsection{Where the obstruction lives: a number-field argument}
+\label{subsec:cyclotomic}
+
+The constant $2\cos(2\pi/k)$ is an algebraic number. It generates the
+real cyclotomic subfield $\mathbb{Q}(\cos(2\pi/k))$, whose degree over
+$\mathbb{Q}$ is $\phi(k)/2$, with $\phi$ Euler's totient function. The
+degree measures how many independent algebraic constraints the constant
+imposes.
+
+When $\phi(k)/2\le 2$---that is, for
+$k\in\{3,4,5,6,8,10\}$---the constant is rational or quadratic, and a
+single real parameter $\rho$ has enough freedom to satisfy the
+constraint. These are exactly the cycle lengths that admit a revival,
+together with the degenerate case $k=2$, which has only one spatial
+harmonic and is trivially solvable by choice of $\rho$.
+
+When $\phi(k)/2\ge 3$, the constant generates a field of degree at
+least three. A revival would impose at least three independent
+constraints on the single parameter $\rho$, which generically has no
+solution in the open interval $\rho\in(0,1)$. The one borderline case
+is $k=12$, where $\phi(12)/2=2$ but the cycle carries three nontrivial
+harmonics ($j=1,2,3$). The third harmonic gives
+$\sin\theta_3=\sqrt\rho\sin(\pi/2)=\sqrt\rho$; Niven's theorem forces
+$\sqrt\rho\in\{0,\pm\tfrac12,\pm1\}$, and alignment with the first two
+harmonics then forces $\rho=1$. The coin collapses to a deterministic
+reflector, and no nontrivial revival survives.
+
+This is the content of Theorem~1 and Conjecture~3 of the paper, but
+told through two hands rather than through Galois automorphisms. The
+full cyclotomic argument is needed for rigour; the two-hand ratio is
+what makes it believable.
+
+\subsection{A worked example: the four-cycle clock}
+\label{subsec:fourcycle}
+
+Take $k=4$ and $\rho=\tfrac12$, the Hadamard coin, with
+$\delta=\pi/2$. The dispersion relation~\eqref{eq:dispersion} gives
+\begin{equation}
+\sin\theta_j = \frac{1}{\sqrt2}\sin\!\Big(\frac{\pi j}{2}\Big),
+\qquad j=0,1,2,3 .
+\end{equation}
+The independent hands are $j=1$ and $j=2$ (since $j=3$ mirrors $j=1$).
+Working through the eigenphases and their powers, one finds that every
+eigenvalue is a root of unity with common denominator $24$. The walk
+therefore returns to its starting position and spin at steps
+$N=6,12,18,24$. But the \emph{global phase} at those steps is
+$+i,-1,-i,+1$ respectively. Only at $N=24$ does the phase equal $+1$,
+so only $N=24$ is an \emph{exact} revival; the intermediate steps are
+\emph{projective} revivals. We will return to this distinction in
+Section~\ref{sec:checklist}, where it becomes the third line of a
+three-line checklist.
+
+The four-cycle clock is the smallest example in which both hands
+($j=1$ and $j=2$) matter and in which exact and projective revivals
+genuinely differ. It is the running example for the rest of the
+chapter.
+
+\section{Two Clocks Side by Side: The Separable Torus}
+\label{sec:twoclocks}
+
+Now place two clocks side by side: a $k$-cycle along $x$ and an
+$m$-cycle along $y$, with a separable coin
+$C_x(\rho_x,\delta_x)\otimes C_y(\rho_y,\delta_y)$. This is the
+$k\times m$ torus. The single most important structural fact is that
+the two clocks run \emph{independently}:
+\begin{equation}
+U_{k\times m} \;=\; U_k \otimes U_m .
+\label{eq:factorisation}
+\end{equation}
+The 2D walk is not a new dynamical system; it is two 1D walks running in
+parallel. Each axis carries its own harmonics $j_x,j_y$, its own
+eigenphases, and its own revival set. The torus revives when
+\emph{both} axes revive and their global phases cancel.
+
+\subsection{The gear-pair picture}
+\label{subsec:gearpair}
+
+The naive picture is two clocks with periods $N_x$ and $N_y$: they meet
+at $\operatorname{LCM}(N_x,N_y)$. This is correct but incomplete, and
+the incompleteness is where the interesting physics lives.
+
+Each axis does not merely return at its period; it returns \emph{up to a
+phase} $e^{i\phi_x}$ and $e^{i\phi_y}$. The torus operator at step $N$ is
+\begin{equation}
+U_{k\times m}^N \;=\; U_k^N \otimes U_m^N
+\;=\; e^{i\phi_x}I_{2k}\otimes e^{i\phi_y}I_{2m}
+\;=\; e^{i(\phi_x+\phi_y)} I_{4km} .
+\label{eq:torusphase}
+\end{equation}
+A \emph{full} revival requires $\phi_x+\phi_y\equiv 0\pmod{2\pi}$. If
+both axes revive at the common step $\operatorname{LCM}(N_x,N_y)$, the
+phases certainly sum to zero there---but they may also sum to zero at a
+\emph{proper divisor} of the LCM, when the two nonzero phases are
+opposite. This is the mechanism behind the paper's headline result:
+$74.1\%$ of the 2D classification requires a nonzero phase on at least
+one axis, and many revivals occur before the LCM.
+
+\begin{figure}[t]
+\centering
+% \includegraphics[width=0.7\textwidth]{fig_gears.pdf}
+\caption{Two coupled gears with periods $N_x,N_y$ and phase markers
+$\phi_x,\phi_y$. A revival requires both the mesh (periods) and the
+markers (phases) to align. The markers can cancel before the LCM,
+producing a revival at a proper divisor.}
+\label{fig:gears}
+\end{figure}
+
+The correct mental picture is therefore a \emph{gear pair}, not a pair
+of offset clocks. The period is set by how fast each gear turns; the
+phase is a marker painted on each gear. The gears mesh at the LCM of
+their periods, but the markers line up earlier whenever
+$\phi_x=-\phi_y$.
+
+\subsection{Why the phase parameter $\delta$ wakes up in 2D}
+\label{subsec:deltaselector}
+
+In one dimension, $\delta$ dropped out of the dispersion
+relation~\eqref{eq:dispersion} and so did not affect the revival
+period. In two dimensions, $\delta_x$ and $\delta_y$ are precisely what
+set the phases $\phi_x$ and $\phi_y$. Since a torus revival requires
+$\phi_x+\phi_y\equiv 0$, the phase parameters now \emph{select} which
+$(\rho_x,\delta_x,\rho_y,\delta_y)$ sets revive, and at what step.
+
+This is the cleanest way to state the contrast between the 1D and 2D
+cases:
+\begin{itemize}
+\item $\rho$ sets \emph{how fast} each gear turns, and therefore the
+period.
+\item $\delta$ sets \emph{where the marker sits} on each gear, and
+therefore the phase. In 2D, opposite markers can cancel, shortening the
+revival period below the LCM.
+\end{itemize}
+The distribution in the paper reflects this: $25.9\%$ of records have
+$\delta_x=\delta_y=0$ (the markers already aligned), $48.9\%$ have a
+nonzero phase on exactly one axis (one marker cancels the other),
+$5.0\%$ have $\delta_x=\delta_y\neq0$, and $20.2\%$ have unequal
+nonzero phases on both axes.
+
+\subsection{A worked step on the $3\times3$ torus}
+\label{subsec:workedstep}
+
+To see the factorisation in action, take the $3\times3$ torus with
+$\rho_x=\rho_y=\tfrac23$ and $\delta_x=\delta_y=0$, starting from the
+origin in coin state $|RU\rangle=|R\rangle\otimes|U\rangle$. The
+single-axis coin is
+\begin{equation}
+C\!\Big(\tfrac23,0\Big)
+=
+\begin{pmatrix}
+\sqrt{2/3} & \sqrt{1/3}\\
+\sqrt{1/3} & -\sqrt{2/3}
+\end{pmatrix},
+\end{equation}
+acting on the basis $\{|\text{negative}\rangle,|\text{positive}\rangle\}$
+along each axis. Its action on the initial coin state is
+\begin{align}
+C_x|R\rangle &= \sqrt{1/3}\,|L\rangle - \sqrt{2/3}\,|R\rangle, \\
+C_y|U\rangle &= \sqrt{1/3}\,|D\rangle - \sqrt{2/3}\,|U\rangle,
+\end{align}
+so the tensor product produces the post-coin superposition
+\begin{equation}
+(C_x\otimes C_y)|RU\rangle
+=
+\tfrac13|LD\rangle
+-\tfrac{\sqrt2}{3}|LU\rangle
+-\tfrac{\sqrt2}{3}|RD\rangle
++\tfrac23|RU\rangle .
+\label{eq:postcoin}
+\end{equation}
+The conditional shift $S=S_xS_y$ then displaces each branch by one site
+in the direction indicated by the coin state:
+\begin{align}
+|LD\rangle &: (0,0)\to(2,2), &
+|LU\rangle &: (0,0)\to(2,1), \\
+|RD\rangle &: (0,0)\to(1,2), &
+|RU\rangle &: (0,0)\to(1,1).
+\end{align}
+The resulting state is entangled in position$\otimes$coin, with norm
+preserved:
+\begin{equation}
+|\psi_1\rangle
+=
+\tfrac13|2,2\rangle|LD\rangle
+-\tfrac{\sqrt2}{3}|2,1\rangle|LU\rangle
+-\tfrac{\sqrt2}{3}|1,2\rangle|RD\rangle
++\tfrac23|1,1\rangle|RU\rangle .
+\end{equation}
+Two features are worth naming. First, position and coin are entangled
+after a single step---the separable coin correlates the two axes even
+though the coin itself factorises. Second, the split is asymmetric
+(unlike the Hadamard case): the $|RU\rangle$ branch keeps amplitude
+$2/3$, the off-diagonal branches carry $-\sqrt2/3$, and the
+opposite-corner branch carries $1/3$. This is the concrete meaning of a
+nontrivial $\rho$.
+
+\section{The Three-Line Checklist: Position, Spin, Global Phase}
+\label{sec:checklist}
+
+At every candidate step $N$, a full-state revival must pass three
+independent checks. Stating them as a checklist makes the distinction
+between exact and projective revivals impossible to blur.
+
+\begin{enumerate}
+\item \textbf{Position returns.} The walker is localised back at its
+origin (or, for a general initial state, the position distribution is
+restored).
+\item \textbf{Spin returns.} The coin state is restored, with no
+relative phase between the spin components.
+\item \textbf{Global phase returns.} The operator satisfies
+$U^N=e^{i\phi}I$ with $e^{i\phi}=1$.
+\end{enumerate}
+A step passing (1) and (2) but not (3) is a \emph{projective} revival:
+the state returns up to an unobservable global phase. A step passing all
+three is an \emph{exact} (full-state) revival. The classification
+enumerates exact revivals; projective revivals are noted where they
+occur but are not the object of the classification.
+
+\subsection{The checklist on the four-cycle clock}
+\label{subsec:checklistfour}
+
+Return to the $k=4$, $\rho=\tfrac12$, $\delta=\pi/2$ example of
+Section~\ref{subsec:fourcycle}, starting from $|0,\uparrow\rangle$. The
+revival steps are $N=6,12,18,24$. Table~\ref{tab:checklist} records the
+three-line checklist at each step.
+
+\begin{table}[t]
+\centering
+\caption{The three-line checklist on the four-cycle clock with
+$\rho=\tfrac12$, $\delta=\pi/2$, starting from $|0,\uparrow\rangle$.
+Position and spin return at all four steps; only $N=24$ also returns
+the global phase, and so is the unique exact revival. Rows marked
+$\dagger$ are projective revivals.}
+\label{tab:checklist}
+\begin{tabular}{c c c c c}
+\hline
+$N$ & position & spin & $e^{i\phi}$ & status\\
+\hline
+$0$  & $0$ & $\uparrow$ & $+1$ & initial \\
+$6$  & $0$ & $\uparrow$ & $+i$ & projective$^\dagger$ \\
+$12$ & $0$ & $\uparrow$ & $-1$ & projective$^\dagger$ \\
+$18$ & $0$ & $\uparrow$ & $-i$ & projective$^\dagger$ \\
+$24$ & $0$ & $\uparrow$ & $+1$ & exact \\
+\hline
+\end{tabular}
+\end{table}
+
+The table is the whole story in miniature. The walker's position and
+spin return four times, but the global phase cycles through
+$+i,-1,-i,+1$ and only lands on $+1$ at $N=24$. If one only checked
+position and spin---as a naive recurrence criterion would---one would
+wrongly report revivals at $N=6,12,18$. The global phase is not a
+formality; it is the difference between a clock that has come back to
+twelve and a clock that has come back to twelve \emph{with the date
+changed}.
+
+\subsection{Why the checklist matters for the torus}
+\label{subsec:checklisttorus}
+
+In 2D the third line of the checklist becomes the gear-marker
+condition $\phi_x+\phi_y\equiv 0$. The first two lines are checked
+axis by axis, using the 1D signatures; the third line is what couples
+the axes and what allows a revival at a proper divisor of the LCM.
+Stated as a checklist, the 2D classification is:
+\begin{enumerate}
+\item axis $x$ revives at $N$ (position and spin restored along $x$);
+\item axis $y$ revives at $N$ (position and spin restored along $y$);
+\item the axis phases satisfy $\phi_x(N)+\phi_y(N)\equiv 0\pmod{2\pi}$.
+\end{enumerate}
+Lines (1) and (2) are inherited from the 1D catalogue; line (3) is the
+new ingredient that the torus supplies. Every record in the 2D
+classification passes all three at its recorded period.
+
+\subsection{The clock analogy: what it captures and what it does not}
+\label{subsec:caveat}
+
+The clock-and-gear picture is exact for periods and for phase markers,
+but it should be used with one stated caveat. Two clocks ``meeting'' is
+an LCM statement about time offsets; the torus revival is a statement
+about \emph{phase cancellation}, which is a different mechanism. A clock
+set one hour ahead of another meets it at the LCM of their periods, but
+it does not cancel its phase. To capture the torus, the analogy must be
+about \emph{markers painted on gears}, not about offset clocks. When the
+markers are opposite, the mesh aligns earlier than the LCM. We state
+this explicitly so that the analogy is not over-read: it is a ladder to
+the algebra, not a substitute for it.
+
+A second caveat concerns counting. The harmonics $j$ and $k-j$ are
+mirror pairs and carry the same eigenphase, and $j=0$ is the constant
+mode (the still hand). The independent hands are therefore
+$j=1,\dots,\lfloor k/2\rfloor$, plus the still hand at $j=0$. When
+drawing clock faces, show only these, or the reader will count twice as
+many hands as there are.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% End of fragment.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
